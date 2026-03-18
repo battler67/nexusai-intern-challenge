@@ -127,7 +127,10 @@ python -m pytest task4/ -v
 
 Conflict handling:
 
-The engine uses deterministic rule priority, not majority voting. Hard-stop business rules win first, so `service_cancellation` escalates even if confidence is `0.90` and sentiment is calm, because retention and account-closing decisions carry higher business risk than normal troubleshooting. After that, safety-oriented signals like low confidence and angry sentiment run before convenience rules such as repeat complaints or VIP billing checks. This keeps the system biased toward controlled escalation whenever automation risk and business risk disagree.
+The engine follows a fixed rule order, not voting. If the intent is service_cancellation, it always escalates first,
+  even when confidence is high and sentiment looks calm, because cancellation is a high-risk business action. After
+  that, stronger safety rules like low confidence and angry sentiment are checked before lower-priority rules like
+  repeat complaints or VIP overdue billing. This makes the system choose human takeover whenever risk is unclear.
 
 ## Notes
 
