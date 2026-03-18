@@ -1,0 +1,4 @@
+asyncpg>=0.30.0
+openai>=1.68.0
+pytest>=8.3.0
+python-dotenv>=1.0.1
